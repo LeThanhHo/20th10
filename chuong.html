@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiệp Chúc Mừng Mẹ 20/10</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+    :root {
+      --envelope-color: #f08080;
+      --flap-color: #cd5c5c;
+      --letter-color: #fffaf0;
+      --heart-color: #e91e63;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      background-color: var(--envelope-color);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 1s 1s;
+      z-index: 2;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(0,0,0,0.05);
+      border-radius: 10px;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      background-color: var(--flap-color);
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      transform-origin: top;
+      transition: transform 1s;
+      clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+      z-index: 3;
+    }
+
+    .heart-seal {
+      position: absolute;
+      top: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 26px;
+      color: white;
+      z-index: 4;
+      transition: opacity 0.5s;
+    }
+
+    .letter {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: var(--letter-color);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1) inset;
+      padding: 20px;
+      text-align: center;
+      z-index: 1;
+      transform: translateY(0);
+      opacity: 0;
+      transition: transform 1s 0.5s, opacity 1s 0.5s;
+      overflow-y: auto;
+      max-height: 300px;
+    }
+
+    .envelope-wrapper.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-wrapper.open .letter {
+      transform: translateY(-100px);
+      opacity: 1;
+      z-index: 5;
+    }
+
+    .envelope-wrapper.open .envelope {
+      transform: translateY(80px);
+    }
+
+    .envelope-wrapper.open .heart-seal {
+      opacity: 0;
+    }
+
+    /* Nội dung thư */
+    .letter h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5em;
+      color: #d83c6c;
+      margin: 0;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff7bab, 0 0 10px #ff7bab; }
+      to { text-shadow: 0 0 10px #ff4d94, 0 0 20px #ff4d94; }
+    }
+
+    .letter .subtitle {
+      font-size: 0.9em;
+      color: #555;
+      margin: 5px 0 10px;
+    }
+
+    .letter .message {
+      font-size: 1em;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .letter .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4em;
+      color: #d83c6c;
+      margin-top: 10px;
+    }
+
+    /* Cánh hoa rơi */
+    .petal {
+      position: absolute;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 C-10 40, -10 90, 50 100 C110 90, 110 40, 50 0 Z" fill="%23FFC0CB"/></svg>') no-repeat;
+      background-size: contain;
+      width: 20px;
+      height: 20px;
+      top: -5%;
+      opacity: 0.7;
+      animation: fall linear infinite;
+      z-index: 100;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope-wrapper">
+    <div class="envelope">
+      <div class="letter">
+        <div class="subtitle">Chúc mừng ngày Phụ nữ Việt Nam</div>
+        <h1>20 tháng 10</h1>
+        <p class="message">
+          Gửi mẹ yêu của con 💖<br><br>
+          Nhân ngày 20/10, con chúc mẹ luôn vui vẻ, hạnh phúc và thật nhiều sức khỏe.  
+          Cảm ơn mẹ vì đã luôn là hậu phương vững chắc, là nguồn yêu thương vô điều kiện của con.  
+          <br><br>
+          Mỗi ngày trôi qua, con lại càng biết ơn vì có mẹ trong cuộc đời.  
+          Con mong mẹ luôn mỉm cười rạng rỡ, sống bình an và được nhận lại tất cả yêu thương mà mẹ đã trao đi 💐  
+          <br><br>
+          Con yêu mẹ rất nhiều ❤️
+        </p>
+        <div class="signature">— Con của mẹ —</div>
+      </div>
+    </div>
+    <div class="flap"></div>
+    <div class="heart-seal">❤</div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_48e51f7b59.mp3?filename=sweet-piano-ambient-10927.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    // Hiệu ứng mở thư + phát nhạc
+    const envelope = document.querySelector('.envelope-wrapper');
+    const bgMusic = document.getElementById('bgMusic');
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      if (bgMusic.paused) bgMusic.play();
+      else bgMusic.pause();
+    });
+
+    // Cánh hoa rơi
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+      petal.style.width = Math.random() * 10 + 10 + 'px';
+      petal.style.height = petal.style.width;
+      petal.style.opacity = Math.random();
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 7000);
+    }
+    setInterval(createPetal, 300);
+  </script>
+
+</body>
+</html>
