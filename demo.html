@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi đến em yêu 💌</title>
+<style>
+  body {
+    background: linear-gradient(to bottom right, #ffb6c1, #ff69b4);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .envelope {
+    position: relative;
+    width: 300px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: height 0.3s ease;
+    overflow: hidden;
+  }
+
+  .flap {
+    position: absolute;
+    top: -60px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: #ff69b4;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    transition: transform 1s ease;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  h2 {
+    text-align: center;
+    color: #ff1493;
+    margin-bottom: 15px;
+    font-size: 22px;
+  }
+
+  #message {
+    color: #333;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center/contain;
+    animation: fall 5s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    from {transform: translateY(-10vh) rotate(0deg);}
+    to {transform: translateY(100vh) rotate(360deg);}
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <h2>💖 Gửi đến em yêu 💖</h2>
+  <div id="message"></div>
+</div>
+
+<script>
+const messageEl = document.getElementById("message");
+const envelope = document.getElementById("envelope");
+
+const message = 
+`Nhân ngày Phụ nữ Việt Nam 20/10 💐
+Anh chúc em luôn xinh đẹp, hạnh phúc và tràn đầy năng lượng tích cực. 💕
+Cảm ơn em vì đã luôn bên cạnh, chia sẻ, và mang đến cho anh những ngày thật ấm áp. 💖
+Nếu có phép màu, anh chỉ ước thời gian ngừng lại — ở khoảnh khắc em cười. 💫
+Chúc em một ngày 20/10 ngập tràn yêu thương, hoa, và cả… anh nữa nhé 😘`;
+
+
+
+let i = 0;
+let baseHeight = 120; // Chiều cao ban đầu
+envelope.style.height = baseHeight + "px";
+
+function typeWriter() {
+  if (i === 0) envelope.classList.add("open");
+
+  if (i < message.length) {
+    messageEl.textContent += message.charAt(i);
+    i++;
+
+    // Tăng chiều cao dần khi chữ chạy
+    const extraHeight = messageEl.scrollHeight + 100;
+    envelope.style.height = Math.min(extraHeight, window.innerHeight * 0.9) + "px";
+
+    setTimeout(typeWriter, 45);
+  } else {
+    // Đảm bảo hiển thị hết nội dung khi hoàn tất
+    envelope.style.height = (messageEl.scrollHeight + 100) + "px";
+  }
+}
+
+setTimeout(typeWriter, 1200);
+
+// Hiệu ứng tim rơi 💖
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>

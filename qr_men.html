@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mã QR - 20/10</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial;
+      text-align: center;
+      margin-top: 60px;
+      background: linear-gradient(135deg, #ffb6c1, #ffd6e0);
+    }
+    h1 {
+      color: #d63384;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    #qrcode {
+      display: inline-block;
+      background: white;
+      padding: 14px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    p {
+      font-size: 18px;
+      color: #333;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💐 Mã QR chúc mừng 20/10 💐</h1>
+  <div id="qrcode"></div>
+  <p>Quét mã để xem trang:<br><strong>20th10.html</strong></p>
+
+  <script>
+    // 👉 Địa chỉ thật của bạn:
+    const url = "https://lethanhho.github.io/20th10/men.html";
+    new QRCode(document.getElementById("qrcode"), {
+      text: url,
+      width: 250,
+      height: 250,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
